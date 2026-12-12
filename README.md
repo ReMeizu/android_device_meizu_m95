@@ -36,7 +36,7 @@ breakfast m95
 brunch m95
 ```
 
-The local manifest adds this tree, `hardware/ril` ([android_hardware_ril](https://github.com/nomorecoolnicknames/android_hardware_ril), MediaTek legacy RIL support)
+The local manifest adds this tree, `hardware/ril` ([android_hardware_ril](https://github.com/ReMeizu/android_hardware_ril/tree/lineage-20.0), MediaTek legacy RIL support)
 and the kernel ([android_kernel_meizu_m95](https://github.com/ReMeizu/android_kernel_meizu_m95), built with `m95_defconfig`). Also required:
 
 - Vendor blobs: [android_vendor_meizu_m95](https://github.com/ReMeizu/android_vendor_meizu_m95) `lineage-20.0` at `vendor/meizu/m95`.
