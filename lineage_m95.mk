@@ -14,16 +14,14 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 # Inherit from m95 device
 $(call inherit-product, device/meizu/m95/device.mk)
 
-# IMS service (com.mediatek.ims) from vendor/forge/ims. It must be a real
-# directory: Soong's finder skips symlinks, and a missing package would be
-# dropped silently.
-ifeq ($(wildcard vendor/forge/ims/forge-ims.mk),)
-  $(error m95: vendor/forge/ims is missing; check out ForgeImsService (vendor/forge/ims, branch lineage-20) there)
+# Soong skips symlinked directories during module discovery.
+ifeq ($(wildcard device/meizu/common/ims/ims.mk),)
+  $(error m95: sync device/meizu/common to provide MtkImsService)
 endif
-ifneq ($(shell readlink -f vendor/forge/ims),$(shell readlink -f .)/vendor/forge/ims)
-  $(error m95: vendor/forge/ims is or sits under a symlink; soong's finder skips symlinked directories, so ForgeImsService would silently vanish. Use a real clone)
+ifneq ($(shell readlink -f device/meizu/common/ims),$(shell readlink -f .)/device/meizu/common/ims)
+  $(error m95: device/meizu/common/ims must be a real directory)
 endif
-$(call inherit-product, vendor/forge/ims/forge-ims.mk)
+$(call inherit-product, device/meizu/common/ims/ims.mk)
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += device/meizu/m95/overlay

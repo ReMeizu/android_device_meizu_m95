@@ -28,8 +28,8 @@ Device tree for the Meizu MX6 for LineageOS 20.0.
 ```sh
 repo init -u https://github.com/LineageOS/android.git -b lineage-20.0 --git-lfs
 mkdir -p .repo/local_manifests
-curl -L -o .repo/local_manifests/meizu_m95.xml \
-  https://raw.githubusercontent.com/nomorecoolnicknames/android_local_manifests_meizu/lineage-20.0/meizu_m95.xml
+curl -fsSL -o .repo/local_manifests/meizu_m95.xml \
+  https://raw.githubusercontent.com/ReMeizu/android_local_manifests_meizu/lineage-20.0/meizu_m95.xml
 repo sync -c
 source build/envsetup.sh
 breakfast m95
@@ -37,12 +37,12 @@ brunch m95
 ```
 
 The local manifest adds this tree, `hardware/ril` ([android_hardware_ril](https://github.com/nomorecoolnicknames/android_hardware_ril), MediaTek legacy RIL support)
-and the kernel ([android_kernel_meizu_m95](https://github.com/nomorecoolnicknames/android_kernel_meizu_m95), built with `m95_defconfig`). Also required:
+and the kernel ([android_kernel_meizu_m95](https://github.com/ReMeizu/android_kernel_meizu_m95), built with `m95_defconfig`). Also required:
 
-- Vendor blobs: [android_vendor_meizu_m95](https://github.com/nomorecoolnicknames/android_vendor_meizu_m95) `lineage-20.0` at `vendor/meizu/m95`.
+- Vendor blobs: [android_vendor_meizu_m95](https://github.com/ReMeizu/android_vendor_meizu_m95) `lineage-20.0` at `vendor/meizu/m95`.
   Use the prepared vendor tree; a raw extraction is not interchangeable with it.
 - Platform patches: `device/meizu/common` (android_device_meizu_common) applies them on `source build/envsetup.sh`.
-- The IMS service (MtkImsService) will be provided by device/meizu/common/ims; until it is published the build stops with an error.
+- The [common IMS module](https://github.com/ReMeizu/android_device_meizu_common/tree/lineage-20.0/ims) builds `MtkImsService` with its default Nougat transport. The modem still needs the matching vendor services.
 - Stock-derived init, fstab, keylayout, media and carrier profile files are supplied separately.
 
 A boot image built from the kernel source was tested on the phone.
